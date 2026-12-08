@@ -7,7 +7,7 @@ const RADIO_CONFIG = {
     // Your Kick channel (username or full URL). When it goes live the site switches to the
     // live video automatically, and back to music when it ends.
     // >>> CHANGE THIS <<<
-    kickChannel: "ELCesarLIVE",
+    kickChannel: "streamnetwork24",
     liveCheckIntervalSeconds: 30,
 
     // RECOMMENDED: URL of your own Kick status Worker (kick-status-worker.js, setup in README).
