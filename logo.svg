@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="STREAM 24">
+  <rect width="512" height="512" rx="112" fill="#000"/>
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="6"/>
+  <g fill="#fff" stroke="#fff" stroke-width="30" stroke-linecap="round" transform="translate(6 0)">
+    <path d="M110 288V224" stroke-opacity=".55"/>
+    <path d="M166 336V176" stroke-opacity=".8"/>
+    <path d="M222 372V140"/>
+    <path d="M278 396V116"/>
+    <path d="M334 360V152"/>
+    <path d="M390 318V194" stroke-opacity=".8"/>
+  </g>
+  <circle cx="424" cy="108" r="17" fill="#fff"/>
+  <circle cx="424" cy="108" r="38" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="7"/>
+</svg>

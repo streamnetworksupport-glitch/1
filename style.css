@@ -1,0 +1,88 @@
+:root{--border:rgba(255,255,255,0.10);--accent:#fff;--accent-dim:rgba(255,255,255,0.5);--gutter:clamp(16px,3vw,44px)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img{-webkit-user-drag:none;user-select:none}
+::-webkit-scrollbar{display:none}*{scrollbar-width:none}
+
+/* WELCOME (same opening animation as STREAM) */
+#welcome{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:wFadeOut .8s ease 3.4s forwards}
+.wring{width:88px;height:88px;border-radius:50%;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:30px}
+.wring::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px solid transparent;border-top-color:rgba(255,255,255,.22);animation:spin 2s linear infinite}
+.wring::after{content:'';position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.05),transparent 70%)}
+.wring img{width:46px;height:46px;position:relative;z-index:1;border-radius:12px}
+.wlogo{font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;position:relative;z-index:1}
+.wtitle{font-family:'Orbitron',monospace;font-size:clamp(2.2rem,9vw,4.5rem);font-weight:900;letter-spacing:.18em;text-transform:uppercase;opacity:0;animation:fadeUp .8s ease .5s forwards;line-height:1}
+.wsub{margin-top:12px;font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.28);opacity:0;animation:fadeUp .8s ease 1s forwards}
+.wbar{margin-top:52px;width:180px;height:1px;background:rgba(255,255,255,.05);overflow:hidden;opacity:0;animation:fadeUp .5s ease 1.5s forwards}
+.wbar-inner{height:100%;width:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:barSlide 1.7s ease 1.6s forwards}
+@keyframes barSlide{to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wFadeOut{to{opacity:0;pointer-events:none;visibility:hidden}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.25}}
+
+/* APP */
+#app{opacity:0;min-height:100vh;animation:appIn .7s ease 3.6s forwards}
+@keyframes appIn{to{opacity:1}}
+header{position:fixed;top:0;left:0;right:0;z-index:400;height:58px;display:flex;align-items:center;gap:12px;padding:0 var(--gutter);background:rgba(0,0,0,.7);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:'Orbitron',monospace;font-size:1rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:.6rem;font-weight:700;letter-spacing:.2em;border:1px solid var(--border);border-radius:20px;padding:4px 10px;color:var(--accent-dim)}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+main{padding-top:58px;max-width:1920px;margin:0 auto}
+
+/* HERO */
+.hl{width:30px;height:30px;border-radius:8px}
+#hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px var(--gutter) 60px}
+#hlogo{width:clamp(110px,22vw,170px);height:auto;border-radius:30px;box-shadow:0 0 0 1px var(--border),0 20px 60px rgba(255,255,255,.05)}
+#cn{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,6vw,3.2rem);font-weight:900;letter-spacing:.14em;margin-top:26px;line-height:1.1}
+#ct{margin-top:10px;font-size:.84rem;color:rgba(255,255,255,.4);letter-spacing:.08em;max-width:480px}
+.eq{display:flex;gap:4px;align-items:flex-end;height:26px;margin-top:24px}
+.eq i{width:4px;height:6px;background:#fff;border-radius:2px;opacity:.4}
+.eq.on i{animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{50%{height:26px;opacity:1}}
+#stat{margin-top:10px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dim)}
+.ctl{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.ctl button{font:inherit;font-weight:700;font-size:.82rem;padding:12px 28px;border-radius:30px;cursor:pointer;border:1px solid var(--border);background:none;color:#fff;transition:all .2s}
+.ctl button:hover{border-color:var(--accent-dim)}
+#pp{background:#fff;color:#000;border-color:#fff;min-width:130px}
+#vol{width:160px;margin-top:20px;accent-color:#fff}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:rgba(12,12,12,.95);border:1px solid var(--border);padding:10px 18px;border-radius:20px;font-size:.74rem;opacity:0;pointer-events:none;transition:all .25s;z-index:600}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){.live{display:none}}
+
+/* ═══════ RADIO ADDITIONS (clock, artist credit, Kick fallback) ═══════ */
+.clock{margin-left:auto;font-size:.72rem;letter-spacing:.16em;color:var(--accent-dim);font-variant-numeric:tabular-nums}
+.credit{margin-top:8px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);text-decoration:none}
+.credit[href]:hover{color:#fff}
+.credit[hidden],.ctl button[hidden]{display:none}
+#ct{min-height:1.3em}
+/* bars are driven by the music (script.js) instead of a fixed loop */
+.eq.js i{animation:none!important;transition:height .06s linear,opacity .06s linear}
+
+/* ═══════ CENTRED LAYOUT (mobile, tablet, desktop) ═══════
+   main fills the screen; equal top/bottom padding (= header height) puts the content exactly
+   in the middle of the screen. dvh follows the real visible height on phones (address bar). */
+#app{min-height:100vh;min-height:100dvh}
+main{min-height:100vh;min-height:100dvh;padding:58px 0;display:flex;flex-direction:column;justify-content:center}
+#hero{padding:16px var(--gutter)}
+#hlogo{width:clamp(84px,min(22vw,21vh),170px)}
+@media(max-height:700px){#cn{margin-top:16px}#ct{margin-top:6px}.eq{margin-top:14px}#stat{margin-top:6px}.ctl{margin-top:14px}#vol{margin-top:14px}#hlogo{border-radius:22px}}
+@media(max-height:520px){
+  main{padding:46px 0}
+  #hero{padding:6px var(--gutter)}
+  #hlogo{width:clamp(52px,16vh,84px);border-radius:14px}
+  #cn{margin-top:8px;font-size:clamp(1.2rem,4vw,1.7rem)}
+  #ct{margin-top:4px;font-size:.74rem}
+  .eq{margin-top:8px;height:16px}
+  #stat{margin-top:6px}
+  .ctl{margin-top:8px}.ctl button{padding:8px 22px;font-size:.78rem}
+  #vol{margin-top:8px}
+}
+@media(max-height:400px){main{padding:44px 0}}
+@media(max-height:340px){#ct{display:none}}
+
+/* Kick's normal player lives here, invisible: sound only. Kept at a real size (not display:none)
+   so the browser does not suspend it in the background. */
+#kick-audio{position:fixed;left:0;bottom:0;width:320px;height:180px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1}
+#kick-audio iframe{width:100%;height:100%;border:0}

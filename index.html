@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="STREAM 24 — live 24 hours a day: non-stop music, and live video when we are on air.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>STREAM 24</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="welcome">
+  <div class="wring"><img src="logo.svg" alt=""></div>
+  <div class="wtitle">STREAM 24</div>
+  <div class="wsub">Live · 24 Hours · Every Day</div>
+  <div class="wbar"><div class="wbar-inner"></div></div>
+</div>
+
+<div id="app">
+<header>
+  <img class="hl" src="logo.svg" alt="">
+  <div class="logo">STREAM 24</div><span class="live">24/7 RADIO</span><span class="clock" id="clock"></span>
+</header>
+<main>
+  <section id="hero">
+    <img id="hlogo" src="logo.svg" alt="STREAM 24">
+    <h1 id="cn">STREAM 24</h1>
+    <p id="ct"></p>
+    <a id="credit" class="credit" target="_blank" rel="noopener" hidden></a>
+    <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="stat">Ready</div>
+    <div class="ctl"><button id="pp">▶ Play</button><button id="vb" hidden>Listen live</button></div>
+    <input id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+  </section>
+</main>
+</div>
+<div id="kick-audio" aria-hidden="true"></div>
+<div id="toast"></div>
+<script src="playlist-core.js"></script>
+<script src="config.js"></script>
+<script src="radio-playlist.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

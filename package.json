@@ -1,0 +1,8 @@
+{
+  "name": "stream24-radio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Daily playlist generator for the STREAM 24 radio (Audius / Jamendo, no dependencies)",
+  "scripts": { "fetch": "node fetch-songs.js" },
+  "engines": { "node": ">=20" }
+}
