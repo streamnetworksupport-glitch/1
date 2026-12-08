@@ -1,0 +1,43 @@
+name: Update radio playlist
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # daily at 00:00 UTC
+  workflow_dispatch:       # manual run from the Actions tab
+  push:                    # builds the first playlist right after you upload these files
+    branches: [main, master]
+    paths:
+      - 'fetch-songs.js'
+      - 'playlist-core.js'
+      - 'config.js'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-radio
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate playlist
+        env:
+          JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}   # optional
+        run: node fetch-songs.js
+      - name: Commit playlist if changed
+        run: |
+          if git diff --quiet -- radio-playlist.js; then
+            echo "No playlist changes."
+          else
+            git config user.name  "radio-bot"
+            git config user.email "radio-bot@users.noreply.github.com"
+            git add radio-playlist.js
+            git commit -m "chore: update radio playlist $(date -u +%F)"
+            git push
+          fi
